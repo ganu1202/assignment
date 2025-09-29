@@ -1,0 +1,53 @@
+/* SalesChart.scss */
+.chartContainer {
+  width: 100%;           /* fill the left two columns */
+  height: 320px;         /* fixed height so target can match */
+  box-sizing: border-box;
+
+  background-color: var(--bg-color);
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  overflow: hidden;
+}
+
+/* Chart body must fill available area */
+.chartBody {
+  width: 100%;
+  height: calc(100% - 48px); /* subtract header height as needed */
+}
+
+
+.chartHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chartTitle {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+.chartMenu {
+  font-size: 18px;
+  color: var(--text-color);
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+
+  &:hover {
+    opacity: 1;
+  }
+}
+
+// .chartBody {
+//   flex: 1;
+//   width: 100%;
+//   overflow: hidden;
+// }

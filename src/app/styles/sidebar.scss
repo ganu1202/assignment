@@ -1,0 +1,238 @@
+/* container */
+.sidebar {
+  background-color: #ffffff;
+  border-right: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  transition: width 0.28s cubic-bezier(.2,.9,.2,1), padding 0.28s;
+  position: sticky;
+  top: 0;
+  width: 300px;
+  padding: 1rem;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+  }
+
+  /* ICON-ONLY COLLAPSED STATE */
+  &.collapsed {
+    width: 80px;
+    padding: 1rem 0.5rem;
+    overflow-x: hidden;
+
+    /* hide textual headers, labels and submenus */
+    .sidebar-item-text,
+    h3,
+    h4,
+    .submenu {
+      display: none !important;
+    }
+
+    /* center icons horizontally */
+    .sidebar-item-icon {
+      margin: 0 auto;
+      display: block;
+    }
+
+    /* center menu-title contents (icons only) */
+    .menu-title {
+      justify-content: center;
+      padding: 0.65rem 0.5rem;
+    }
+  }
+}
+
+/* ========== HEADER ========== */
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+  padding: 0.25rem 0.5rem;
+
+  h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #1e293b;
+  }
+
+  svg {
+    color: #000;
+    width: 24px;
+    height: 24px;
+  }
+}
+
+/* ========== SECTION TITLE ========== */
+.menu h4,
+.support h4,
+.others h4 {
+  margin-bottom: 0.75rem;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #94a3b8;
+  font-weight: 600;
+  padding-left: 0.5rem;
+}
+
+/* ========== MENU LIST ========== */
+.menu,
+.support,
+.others {
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+}
+
+/* ========== MENU ITEM ========== */
+.menu-item,
+.support li,
+.others li {
+  border-radius: 8px;
+  transition: background-color 0.18s ease;
+  margin-bottom: 0.25rem;
+  cursor: pointer;
+
+  &:hover {
+    background-color: #f8fafc;
+  }
+
+  .menu-title,
+  > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.65rem 0.75rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #334155;
+
+    svg {
+      flex-shrink: 0;
+      color: #475569;
+      width: 18px;
+      height: 18px;
+    }
+
+    span {
+      flex: 1;
+    }
+  }
+}
+
+/* ========== SUBMENU ========== */
+.submenu,
+.support li ul,
+.others li ul {
+  list-style: none;
+  padding-left: 2.2rem;
+  margin: 0;
+  overflow: hidden;
+  animation: slideDown 0.25s ease forwards;
+
+  li {
+    padding: 0.45rem 0.25rem;
+    font-size: 0.9rem;
+    color: #64748b;
+    border-radius: 6px;
+    transition: all 0.15s ease;
+
+    &:hover {
+      background-color: #eff6ff;
+      color: #2563eb;
+    }
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    max-height: 0;
+  }
+  to {
+    opacity: 1;
+    max-height: 500px;
+  }
+}
+
+/* ========== SUPPORT & OTHERS ========== */
+.support, .others {
+  margin-top: 1.5rem;
+
+  li {
+    > div {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.65rem 0.75rem;
+      color: #334155;
+      font-weight: 500;
+
+      svg {
+        width: 18px;
+        height: 18px;
+        color: #475569;
+      }
+
+      span {
+        flex: 1;
+      }
+    }
+
+    &:hover {
+      background-color: #f8fafc;
+    }
+  }
+}
+
+/* ========== FOOTER CTA ========== */
+.footer {
+  background-color: #f1f5f9;
+  border-radius: 12px;
+  padding: 1.25rem;
+  text-align: center;
+  margin-top: 1.5rem;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+
+  h4 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 0.5rem;
+  }
+
+  p {
+    font-size: 0.85rem;
+    color: #64748b;
+    margin-bottom: 1rem;
+    line-height: 1.4;
+  }
+
+  .purchaseBtn {
+    background-color: #2563eb;
+    color: #fff;
+    padding: 0.5rem 1.25rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+
+    &:hover {
+      background-color: #1e40af;
+    }
+  }
+}

@@ -1,0 +1,128 @@
+.targetCard {
+  width: 100%;
+  height: 100%;  // fill grid cell height
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px; // same as cards + sales
+  border-radius: 12px;
+  background: var(--bg-color);
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  margin: 0; // avoid offset
+}
+
+
+/* Make donut canvas area flexible */
+.targetChart {
+  width: 100%;
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Footer & text keep normal sizes */
+.targetFooter { margin-top: auto; }
+
+.targetHeader {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.targetTitle {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+.targetSubtitle {
+  font-size: 14px;
+  color: var(--text-color);
+  opacity: 0.7; /* makes subtitle lighter */
+  margin-bottom: 16px;
+}
+
+.targetMenu {
+  font-size: 18px;
+  color: var(--text-color);
+  opacity: 0.6;
+  cursor: pointer;
+}
+
+.targetChart {
+  position: relative;
+  width: 220px;
+  height: 120px; /* half circle */
+  margin-bottom: 16px;
+}
+
+.targetValue {
+  position: absolute;
+  top: 55%;  
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.targetValue h3 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-color);
+}
+
+.targetValue .delta {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 12px;
+  background: #dcfce7;  /* stays green */
+  color: #16a34a;
+  padding: 2px 6px;
+  border-radius: 9999px;
+}
+
+.targetText {
+  font-size: 14px;
+  text-align: center;
+  color: var(--text-color);
+  opacity: 0.8;
+  margin-bottom: 20px;
+}
+
+.targetFooter {
+  display: flex;
+  justify-content: space-around;
+  gap: 20px;
+  width: 100%;
+  padding: 12px 0;
+  border-top: 1px solid var(--hover-bg);
+  background: var(--panel-bg);
+  border-radius: 0 0 12px 12px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.targetFooter p {
+  font-size: 13px;
+  color: var(--text-color);
+  opacity: 0.7;
+  margin-bottom: 4px;
+}
+
+.targetFooter h4 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+.targetFooter .up {
+  color: #16a34a;
+  margin-left: 4px;
+}
+
+.targetFooter .down {
+  color: #dc2626;
+  margin-left: 4px;
+}
